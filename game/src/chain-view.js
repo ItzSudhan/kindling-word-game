@@ -4,7 +4,8 @@ import { miniWord } from './letter-tiles.js';
 
 const MAX_ROWS = 9;
 
-export function renderChain(root, noteEl, game) {
+/** `daily` marks the round as today's fire on its opening row. */
+export function renderChain(root, noteEl, game, daily = false) {
   const links = game.chain;
   const shown = links.slice(-(game.phase === 'play' ? MAX_ROWS - 1 : MAX_ROWS));
   const hidden = links.length - shown.length;
@@ -12,7 +13,7 @@ export function renderChain(root, noteEl, game) {
     const latest = i === shown.length - 1 ? ' latest' : '';
     const long = link.word.length >= 8 ? ' long' : '';
     let info;
-    if (link.opening) info = '<span class="pts">start</span>opening word';
+    if (link.opening) info = `<span class="pts">start</span>${daily ? 'daily fire' : 'fire'} #${game.seed}`;
     else {
       const kind = link.points.clean ? `<span class="clean">clean</span>` : `<span class="flare">flare</span>`;
       const burnt = long ? '' : ` · burnt ${[...link.sparks].join('')}`;

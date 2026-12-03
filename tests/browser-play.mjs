@@ -9,6 +9,7 @@ import { launchChrome, sleep, startServer } from '../tools/cdp.mjs';
 import { parseWordList } from '../game/src/dictionary.js';
 import { createGame, submitWord } from '../game/src/game-state.js';
 import { findHint } from '../game/src/hint-engine.js';
+import { todaysFire } from '../game/src/daily-fire.js';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const dictionary = parseWordList(readFileSync(new URL('../game/assets/words.txt', import.meta.url), 'utf8'));
@@ -125,6 +126,15 @@ try {
   assert.match(await text('#overlay'), /No word in the list can catch the spark/);
   assert.match(await text('#overlay .end-score .big'), new RegExp(`^${twin.score}$`));
   step(`played a full round of ${words} words to a dead fire, score ${twin.score}`);
+
+  // With no ?seed= the first round is today's fire, the same opening word for everyone.
+  assert.equal(await page.open(`http://localhost:${PORT}/index.html`), 'play');
+  const today = todaysFire();
+  const daily = createGame(dictionary, { seed: today });
+  assert.match(await text('#overlay .card-foot'), new RegExp(`Daily fire #${today} opens with ${daily.chain[0].word}`));
+  assert.match(await text('#chain .chain-row'), new RegExp(`daily fire #${today}`));
+  assert.equal(await lastWord(), daily.chain[0].word);
+  step(`no seed opens today's fire, daily fire #${today} from ${daily.chain[0].word}`);
 
   assert.deepEqual(page.errors, [], `console errors:\n${page.errors.join('\n')}`);
   step('no console errors');

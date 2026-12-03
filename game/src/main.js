@@ -11,6 +11,7 @@ import { createGame, douseFire, PHASE, submitWord, takeHint, tickGame } from './
 import { renderHowToPlay } from './how-to-play.js';
 import { renderEndScreen } from './end-screen.js';
 import { copyText, shareText } from './share-result.js';
+import { fireName, todaysFire } from './daily-fire.js';
 import { sound } from './sound.js';
 import { celebrationFor, showCelebration } from './celebration.js';
 import { previewMove } from './move-preview.js';
@@ -47,11 +48,13 @@ const els = {
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
-// A fire's number is its seed: ?seed=N opens fire #N, the link a shared result carries.
+// A fire's number is its seed: ?seed=N opens fire #N, the link a shared result carries. With no
+// seed the first round is today's fire, the same for everyone who plays today.
 const newFireNumber = () => 1 + Math.floor(Math.random() * 99999);
-const firstSeed = Math.floor(Math.abs(Number(params.get('seed')))) || newFireNumber();
+const askedSeed = Math.floor(Math.abs(Number(params.get('seed'))));
+const firstSeed = askedSeed || todaysFire();
 
-const ui = { typing: '', panel: 'rules', best: loadBest(), copied: null, celebrateTimer: 0 };
+const ui = { typing: '', panel: 'rules', best: loadBest(), daily: !askedSeed, copied: null, celebrateTimer: 0 };
 let dictionary = null;
 let game = null;
 let embers = null;
@@ -79,18 +82,20 @@ function render({ justBurnt = '', popLast = false } = {}) {
   renderHud(els.hud, game, ui.best);
   renderAlphabet(els.alphabet, els.liveCount, game, { typing: ui.typing, willBurn, justBurnt });
   renderEntry(els.entry, game, ui.typing, preview, { popLast });
-  renderChain(els.chain, els.chainNote, game);
+  renderChain(els.chain, els.chainNote, game, ui.daily);
   renderMeter(els.meter, game);
   renderFuse(els.fuse, game.fuse);
   renderControlsBar(els.controls, game);
-  if (ui.panel === 'rules') renderHowToPlay(els.overlay, { midGame: game.chain.length > 1 && game.phase === PHASE.PLAY, best: ui.best, words: dictionary.size });
-  else if (ui.panel === 'end') renderEndScreen(els.overlay, game, ui.best, ui.copied);
+  if (ui.panel === 'rules') {
+    renderHowToPlay(els.overlay, { midGame: game.chain.length > 1 && game.phase === PHASE.PLAY, best: ui.best, words: dictionary.size, fire: fireName(game.seed, ui.daily), opening: game.chain[0].word });
+  } else if (ui.panel === 'end') renderEndScreen(els.overlay, game, ui.best, { copied: ui.copied, daily: ui.daily });
   els.overlay.hidden = ui.panel === null;
   els.status.textContent = game.feedback.text;
 }
 
 /** Start fire number `seed`: a fresh one unless the player asked for the same fire again. */
 function newRound(seed = newFireNumber()) {
+  if (seed !== game.seed) ui.daily = false;
   game = createGame(dictionary, { seed });
   ui.typing = '';
   ui.panel = null;
@@ -217,7 +222,7 @@ const actions = {
   },
   async share() {
     if (ui.panel !== 'end') return;
-    const copied = await copyText(shareText(game, location.href));
+    const copied = await copyText(shareText(game, location.href, ui.daily));
     if (ui.panel !== 'end') return;
     ui.copied = copied;
     if (copied) sound.hint();
@@ -257,6 +262,7 @@ function stage(name) {
   ui.typing = scene.typing;
   ui.panel = scene.panel;
   if (name === 'end') ui.best = 0;
+  ui.daily = false;
   render();
   if (scene.celebrate) {
     const cele = celebrationFor({ ...scene.celebrate, word: game.chain[game.chain.length - 1].word });

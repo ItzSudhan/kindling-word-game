@@ -4,7 +4,8 @@ import { STRATEGY, TAGLINE, TWIST } from './rules-text.js';
 import { controlsList, scoringList, stepsList } from './rules-panel.js';
 import { miniTile, miniWord } from './letter-tiles.js';
 
-export function renderHowToPlay(root, { midGame = false, best = 0, words = 0 } = {}) {
+/** `fire` names the round (Daily fire #337) and `opening` its first word. */
+export function renderHowToPlay(root, { midGame = false, best = 0, words = 0, fire = '', opening = '' } = {}) {
   root.innerHTML = `
     <div class="card" role="dialog" aria-label="How to play KINDLING">
       <div class="card-head">
@@ -41,7 +42,7 @@ export function renderHowToPlay(root, { midGame = false, best = 0, words = 0 } =
         </div>
       </div>
       <div class="card-foot">
-        <span class="note">${words.toLocaleString('en-US')} English words are in the list. Every guess says why it lit or failed.</span>
+        <span class="note">${words.toLocaleString('en-US')} English words are in the list. Every guess says why it lit or failed.${fire ? `<br><b>${fire}</b> opens with <b>${opening}</b>${fire.startsWith('Daily') ? ': the same start for everyone today' : ''}.` : ''}</span>
         <span class="note">or just start typing</span>
         <button class="btn primary" data-action="start"><kbd>Enter</kbd>${midGame ? 'Back to the fire' : 'Light the fire'}</button>
       </div>
