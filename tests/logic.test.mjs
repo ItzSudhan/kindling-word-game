@@ -8,7 +8,8 @@ import { checkWord, VERDICT } from '../game/src/word-validator.js';
 import { scoreWord, fuelFor, lengthPoints, MAX_HEAT, fireRating } from '../game/src/scoring.js';
 import { countPossible, countAfter, findHint, hintClue } from '../game/src/hint-engine.js';
 import { createGame, submitWord, takeHint, tickGame, douseFire, gameSummary, PHASE, START_WORDS } from '../game/src/game-state.js';
-import { SHOT_CHAINS } from '../game/src/shots.js';
+import { fireNumberFor, SHOT_CHAINS } from '../game/src/shots.js';
+import { fireLink, MARKS, shareText } from '../game/src/share-result.js';
 
 const dictionary = parseWordList(readFileSync(new URL('../game/assets/words.txt', import.meta.url), 'utf8'));
 
@@ -136,6 +137,25 @@ test('every screenshot chain is a legal game', () => {
       assert.ok(res.ok, `${name}: ${word}: ${res.message}`);
     }
   }
+});
+
+test('a shared result names the fire, marks every link and links back to the same fire', () => {
+  const seed = fireNumberFor('FLAME');
+  const game = createGame(dictionary, { seed });
+  assert.equal(game.chain[0].word, 'FLAME');
+  for (const word of ['MOIST', 'TRUNK', 'BAKED']) assert.ok(submitWord(game, word).ok, word);
+  douseFire(game);
+  const text = shareText(game, 'https://example.test/game/index.html?seed=99&x=1#end');
+  const lines = text.split('\n');
+  assert.equal(lines[0], `KINDLING · fire #${seed} · opened with FLAME`);
+  assert.match(lines[1], new RegExp(`^${game.score} points · `));
+  assert.equal([...lines[2]].filter((ch) => Object.values(MARKS).includes(ch)).length, 3);
+  assert.equal(lines.at(-1), `Play the same fire: https://example.test/game/index.html?seed=${seed}`);
+  assert.equal(fireLink('file:///x/index.html', 12), 'file:///x/index.html?seed=12');
+  // The same fire number gives the same opening word and the same hints.
+  const again = createGame(dictionary, { seed });
+  assert.equal(again.chain[0].word, 'FLAME');
+  assert.deepEqual(takeHint(createGame(dictionary, { seed })), takeHint(again));
 });
 
 test('hints are deterministic for a pick value', () => {

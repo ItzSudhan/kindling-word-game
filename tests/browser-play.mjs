@@ -1,6 +1,6 @@
 // Plays KINDLING in a real headless Chrome through the keyboard, start to finish, and fails on any
 // console error: open, close HOW TO PLAY, light a valid word, try a bad one, take a hint, douse,
-// read the results, start again.
+// read the results, copy them, replay the same fire, then play a fresh one to the end.
 //   node tests/browser-play.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -72,6 +72,22 @@ try {
   assert.match(await text('#overlay'), /THE FIRE IS OUT/);
   step('douse ends the round on the results screen');
 
+  assert.match(await text('#overlay .card-foot .note'), new RegExp(`^Fire #5, opened with ${opening}`));
+  await page.key('c');
+  await sleep(300);
+  assert.match(await text('#overlay [data-action="share"]'), /Copied!|Copy failed/);
+  step(`C copies the result: "${(await text('#overlay [data-action="share"]')).slice(1)}"`);
+
+  await page.key('r');
+  await sleep(150);
+  assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);
+  assert.equal(await lastWord(), opening);
+  assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row:not(.next)").length'), 1);
+  assert.equal(await page.eval('[...document.querySelectorAll(".tile.burnt")].length'), 0);
+  step(`R replays fire #5 from ${opening}`);
+
+  await page.key('Enter', { shift: true });
+  await sleep(1700);
   await page.key('Enter');
   await sleep(150);
   assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);

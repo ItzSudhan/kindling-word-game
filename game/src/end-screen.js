@@ -1,10 +1,12 @@
 // The results when the fire goes out: final score and title, the numbers of the round, the whole
-// chain with its spark letters, and the order the alphabet burnt in. Enter plays again.
+// chain with its spark letters, and the order the alphabet burnt in. C copies a result to share,
+// R replays the same fire, Enter strikes a new one.
 import { ALPHABET } from './dictionary.js';
 import { gameSummary } from './game-state.js';
 import { miniTile, miniWord } from './letter-tiles.js';
 
-export function renderEndScreen(root, game, best) {
+/** `copied` is null before Copy result is pressed, then whether the copy worked. */
+export function renderEndScreen(root, game, best, copied = null) {
   const s = gameSummary(game);
   const newBest = s.score > 0 && s.score >= best;
   const chain = game.chain.map((link) => `<span class="w">${miniWord(link.word, link.sparks)}</span>`).join('<span class="arrow">›</span>');
@@ -38,8 +40,10 @@ export function renderEndScreen(root, game, best) {
       <h3 style="margin-top:12px">THE ORDER THE ALPHABET BURNT</h3>
       <div class="burn-order">${order}</div>
       <div class="card-foot">
-        <span class="note">Every link cost a letter. Try linking on rarer letters to last longer.</span>
-        <button class="btn primary" data-action="again"><kbd>Enter</kbd>Strike a new match</button>
+        <span class="note"><b>Fire #${game.seed}</b>, opened with ${game.chain[0].word}. Share it: a friend's copy has the same opening word and hints.</span>
+        <button class="btn${copied === true ? ' done' : ''}" data-action="share"><kbd>C</kbd>${copied === true ? 'Copied!' : copied === false ? 'Copy failed' : 'Copy result'}</button>
+        <button class="btn" data-action="replay"><kbd>R</kbd>Same fire</button>
+        <button class="btn primary" data-action="again"><kbd>Enter</kbd>New match</button>
       </div>
     </div>`;
 }

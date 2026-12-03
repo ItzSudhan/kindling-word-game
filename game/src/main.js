@@ -10,6 +10,7 @@ import './hint-engine.js';
 import { createGame, douseFire, PHASE, submitWord, takeHint, tickGame } from './game-state.js';
 import { renderHowToPlay } from './how-to-play.js';
 import { renderEndScreen } from './end-screen.js';
+import { copyText, shareText } from './share-result.js';
 import { sound } from './sound.js';
 import { celebrationFor, showCelebration } from './celebration.js';
 import { previewMove } from './move-preview.js';
@@ -46,9 +47,11 @@ const els = {
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
-const firstSeed = Number(params.get('seed')) || Math.floor(Math.random() * 1e9);
+// A fire's number is its seed: ?seed=N opens fire #N, the link a shared result carries.
+const newFireNumber = () => 1 + Math.floor(Math.random() * 99999);
+const firstSeed = Math.floor(Math.abs(Number(params.get('seed')))) || newFireNumber();
 
-const ui = { typing: '', panel: 'rules', best: loadBest(), seed: firstSeed, celebrateTimer: 0 };
+const ui = { typing: '', panel: 'rules', best: loadBest(), copied: null, celebrateTimer: 0 };
 let dictionary = null;
 let game = null;
 let embers = null;
@@ -81,16 +84,17 @@ function render({ justBurnt = '', popLast = false } = {}) {
   renderFuse(els.fuse, game.fuse);
   renderControlsBar(els.controls, game);
   if (ui.panel === 'rules') renderHowToPlay(els.overlay, { midGame: game.chain.length > 1 && game.phase === PHASE.PLAY, best: ui.best, words: dictionary.size });
-  else if (ui.panel === 'end') renderEndScreen(els.overlay, game, ui.best);
+  else if (ui.panel === 'end') renderEndScreen(els.overlay, game, ui.best, ui.copied);
   els.overlay.hidden = ui.panel === null;
   els.status.textContent = game.feedback.text;
 }
 
-function newRound() {
-  ui.seed = (ui.seed * 1103515245 + 12345) >>> 0;
-  game = createGame(dictionary, { seed: ui.seed });
+/** Start fire number `seed`: a fresh one unless the player asked for the same fire again. */
+function newRound(seed = newFireNumber()) {
+  game = createGame(dictionary, { seed });
   ui.typing = '';
   ui.panel = null;
+  ui.copied = null;
   showCelebration(els.celebration, null);
   render();
 }
@@ -115,6 +119,11 @@ function finishRound() {
 
 const actions = {
   letter(ch) {
+    if (ui.panel === 'end') {
+      if (ch === 'C') actions.share();
+      else if (ch === 'R') actions.replay();
+      return;
+    }
     // Typing on the HOW TO PLAY card closes it and starts the word.
     if (ui.panel === 'rules' && game.phase === PHASE.PLAY) ui.panel = null;
     if (ui.panel !== null || game.phase !== PHASE.PLAY) return;
@@ -202,6 +211,18 @@ const actions = {
   },
   again() {
     newRound();
+  },
+  replay() {
+    if (ui.panel === 'end') newRound(game.seed);
+  },
+  async share() {
+    if (ui.panel !== 'end') return;
+    const copied = await copyText(shareText(game, location.href));
+    if (ui.panel !== 'end') return;
+    ui.copied = copied;
+    if (copied) sound.hint();
+    else sound.refuse();
+    render();
   },
 };
 

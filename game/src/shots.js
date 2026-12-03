@@ -1,8 +1,9 @@
 // The screenshot scenes behind ?shot=cover|rules|blaze|end. Each plays real words through the real
 // rules (submitWord) from a fresh game, so every frame is a state a player can reach; the end
 // scene lets the hint engine keep playing until the fire dies on its own.
-import { createGame, PHASE, previousWord, submitWord, takeHint, tickGame } from './game-state.js';
+import { createGame, PHASE, previousWord, START_WORDS, submitWord, takeHint, tickGame } from './game-state.js';
 import { findHint } from './hint-engine.js';
+import { pickFrom, seededRandom } from './seeded-random.js';
 
 /** The scripted chains; tests/logic.test.mjs checks each one is legal. */
 export const SHOT_CHAINS = {
@@ -14,8 +15,14 @@ export const SHOT_CHAINS = {
 /** The word typed but not yet played in the cover. */
 export const COVER_TYPING = 'DRESS';
 
+/** The first fire number that opens with `word`, so the scene's ?seed= link opens the same fire. */
+export function fireNumberFor(word) {
+  if (!START_WORDS.includes(word)) throw new Error(`${word} is not an opening word`);
+  for (let seed = 1; ; seed += 1) if (pickFrom(START_WORDS, seededRandom(seed)) === word) return seed;
+}
+
 function playChain(dictionary, chain) {
-  const game = createGame(dictionary, { startWord: chain[0], seed: 7 });
+  const game = createGame(dictionary, { seed: fireNumberFor(chain[0]) });
   let last = null;
   for (const word of chain.slice(1)) last = submitWord(game, word);
   return { game, last };
