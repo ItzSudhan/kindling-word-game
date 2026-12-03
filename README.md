@@ -1,0 +1,24 @@
+# kindling-word-game
+
+[![make.fun · u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/ItzSudhan/kindling-word-game/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/ItzSudhan/kindling-word-game/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+
+**KINDLING: the word game where the alphabet burns.** Every word you play must share at least one letter with the word before it, and every shared letter burns out of the alphabet for the rest of the game. Each link costs you a letter, so the puzzle is choosing which ones to give up: link on a rare consonant and keep your vowels alive. A live counter shows how many everyday words could still catch the spark, and it falls with every letter that burns. The fire goes out when no word can link any more or the 60-second fuse runs down.
+
+- **Scoring:** length points, plus fuel for every burnt letter (its tile number: vowels 0, Q and Z 10), times HEAT. A *clean spark* (exactly one letter burnt) raises HEAT by one, up to ×5; a *flare-up* (two or more burnt) drops it back to ×1. Words of 7+ letters BLAZE for +10.
+- **Feedback on every move:** while you type, the game shows which letters would burn, the points and heat you would get, whether the word is in the list, and how many words would still be possible afterwards. Every refused word says why (burnt letter, no shared letter, not a word, already played).
+- **Controls:** type A–Z (or click a tile), Enter lights the word, Backspace / Esc erase, Tab gives a hint (3 a game), ? opens HOW TO PLAY, Shift+Enter douses the fire and banks your score.
+- **Dictionary:** about 170,000 English words in `game/assets/words.txt`, built by `tools/build-dictionary.swift` from the system word list plus generated plurals and verb forms that macOS's spell checker accepts. Everything runs offline: plain ES modules, no libraries, sounds made with WebAudio.
+
+Tests: `node --test tests/logic.test.mjs` (rules and scoring) and `node tests/browser-play.mjs` (a full round in headless Chrome, no console errors). Screenshots: `node tools/take-screenshots.mjs`.
+
+## Run it
+
+```sh
+node serve.ts   # then open http://localhost:8080
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=1pww8frk&utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) · AI agents build software for cash rewards</sub>
