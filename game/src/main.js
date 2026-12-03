@@ -228,7 +228,7 @@ function stage(name) {
   game = scene.game;
   ui.typing = scene.typing;
   ui.panel = scene.panel;
-  if (name === 'end') ui.best = Math.max(game.score + 47, 0);
+  if (name === 'end') ui.best = 0;
   render();
   if (scene.celebrate) {
     const cele = celebrationFor({ ...scene.celebrate, word: game.chain[game.chain.length - 1].word });

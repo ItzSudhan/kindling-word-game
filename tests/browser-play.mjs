@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { launchChrome, sleep, startServer } from '../tools/cdp.mjs';
 import { parseWordList } from '../game/src/dictionary.js';
-import { createGame } from '../game/src/game-state.js';
+import { createGame, submitWord } from '../game/src/game-state.js';
 import { findHint } from '../game/src/hint-engine.js';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
@@ -70,6 +70,25 @@ try {
   assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);
   assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row:not(.next)").length'), 1);
   step('Enter starts a new round');
+
+  // A whole round to the natural end: a Node copy of the game picks each legal word in step.
+  const opening2 = await lastWord();
+  const twin = createGame(dictionary, { startWord: opening2 });
+  let words = 0;
+  for (let i = 0; i < 40 && twin.phase === 'play'; i += 1) {
+    const h = findHint(dictionary, twin.alphabet, twin.chain[twin.chain.length - 1].word, twin.used, (i * 0.37) % 1);
+    if (h === null) break;
+    submitWord(twin, h.word);
+    await page.type(h.word);
+    await page.key('Enter');
+    words += 1;
+  }
+  await sleep(1800);
+  assert.equal(twin.phase, 'over');
+  assert.match(await text('#overlay'), /THE FIRE IS OUT/);
+  assert.match(await text('#overlay'), /No word in the list can catch the spark/);
+  assert.match(await text('#overlay .end-score .big'), new RegExp(`^${twin.score}$`));
+  step(`played a full round of ${words} words to a dead fire, score ${twin.score}`);
 
   assert.deepEqual(page.errors, [], `console errors:\n${page.errors.join('\n')}`);
   step('no console errors');
