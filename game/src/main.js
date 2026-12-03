@@ -118,7 +118,12 @@ const actions = {
     // Typing on the HOW TO PLAY card closes it and starts the word.
     if (ui.panel === 'rules' && game.phase === PHASE.PLAY) ui.panel = null;
     if (ui.panel !== null || game.phase !== PHASE.PLAY) return;
-    if (ui.typing.length >= MAX_WORD) return;
+    if (ui.typing.length >= MAX_WORD) {
+      game.feedback = { kind: 'bad', text: `Words are ${MAX_WORD} letters at most: press Enter to light it, or Backspace` };
+      sound.refuse();
+      render();
+      return;
+    }
     if (isBurnt(game.alphabet, ch)) {
       game.feedback = { kind: 'bad', text: `${ch} is ash: it burnt on word ${game.alphabet.burntAt[ch]} and can't be used again` };
       sound.refuse();

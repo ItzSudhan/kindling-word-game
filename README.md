@@ -4,6 +4,8 @@
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/ItzSudhan/kindling-word-game/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/ItzSudhan/kindling-word-game/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
+![KINDLING in play: the alphabet with burnt letters, the word being typed and its preview, the chain of linked words](screenshots/1-cover.jpg)
+
 **KINDLING: the word game where the alphabet burns.** Every word you play must share at least one letter with the word before it, and every shared letter burns out of the alphabet for the rest of the game. Each link costs you a letter, so the puzzle is choosing which ones to give up: link on a rare consonant and keep your vowels alive. A live counter shows how many everyday words could still catch the spark, and it falls with every letter that burns. The fire goes out when no word can link any more or the 60-second fuse runs down.
 
 - **Scoring:** length points, plus fuel for every burnt letter (its tile number: vowels 0, Q and Z 10), times HEAT. A *clean spark* (exactly one letter burnt) raises HEAT by one, up to ×5; a *flare-up* (two or more burnt) drops it back to ×1. Words of 7+ letters BLAZE for +10.
