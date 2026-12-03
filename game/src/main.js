@@ -120,7 +120,11 @@ function newRound(seed = newFireNumber()) {
   render();
 }
 
+// A player whose system asks for less motion gets no ember bursts (styles.css stills the tiles).
+const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
 function burstAt(letters) {
+  if (calm && !shot) return;
   for (const ch of letters) {
     const tile = els.alphabet.querySelector(`[data-letter="${ch}"]`);
     if (!tile) continue;

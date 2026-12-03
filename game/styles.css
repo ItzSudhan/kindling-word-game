@@ -404,3 +404,8 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .burn-cell { text-align: center; }
 .burn-cell .mini { width: 34px; height: 36px; font-size: 20px; border-radius: 6px; }
 .burn-cell .ord { display: block; font: 700 11px var(--ui); color: var(--muted); margin-top: 2px; }
+
+/* ---------- less motion: no flicker, shake or pop for players who ask their system for less ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

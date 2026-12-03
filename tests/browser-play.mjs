@@ -146,6 +146,13 @@ try {
   assert.equal(await lastWord(), daily.chain[0].word);
   step(`no seed opens today's fire, daily fire #${today} from ${daily.chain[0].word}`);
 
+  // A system that asks for less motion: the burning tiles stop flickering.
+  await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  assert.equal(await page.open(`http://localhost:${PORT}/index.html?seed=5`), 'play');
+  const calmFlicker = await page.eval(`(() => { const t = document.createElement('div'); t.className = 'tile will-burn'; document.body.append(t); const s = getComputedStyle(t); const r = [s.animationDuration, s.animationIterationCount].join(' '); t.remove(); return r; })()`);
+  assert.equal(calmFlicker, '1e-05s 1');
+  step(`reduced motion stills the flicker (${calmFlicker})`);
+
   assert.deepEqual(page.errors, [], `console errors:\n${page.errors.join('\n')}`);
   step('no console errors');
 } finally {
