@@ -1,7 +1,7 @@
 // The screenshot scenes behind ?shot=cover|rules|blaze|end. Each plays real words through the real
 // rules (submitWord) from a fresh game, so every frame is a state a player can reach; the end
 // scene lets the hint engine keep playing until the fire dies on its own.
-import { createGame, PHASE, previousWord, submitWord, tickGame } from './game-state.js';
+import { createGame, PHASE, previousWord, submitWord, takeHint, tickGame } from './game-state.js';
 import { findHint } from './hint-engine.js';
 
 /** The scripted chains; tests/logic.test.mjs checks each one is legal. */
@@ -28,12 +28,12 @@ function playChain(dictionary, chain) {
 export function stageShot(name, dictionary) {
   if (name === 'rules') {
     const { game } = playChain(dictionary, SHOT_CHAINS.cover.slice(0, 1));
-    return { game, typing: '', panel: 'rules', celebrate: null, fuseLeft: 60 };
+    return { game, typing: '', panel: 'rules', celebrate: null };
   }
   if (name === 'blaze') {
     const { game, last } = playChain(dictionary, SHOT_CHAINS.blaze);
-    game.fuse.left = 57;
-    return { game, typing: '', panel: null, celebrate: last, fuseLeft: 57 };
+    tickGame(game, 3);
+    return { game, typing: '', panel: null, celebrate: last };
   }
   if (name === 'end') {
     // The scripted chain, then everyday words a player would find, until only odd ones are
@@ -47,10 +47,13 @@ export function stageShot(name, dictionary) {
       pick = (pick + 0.37) % 1;
     }
     tickGame(game, game.fuse.total);
-    return { game, typing: '', panel: 'end', celebrate: null, fuseLeft: 0 };
+    return { game, typing: '', panel: 'end', celebrate: null };
   }
-  const { game } = playChain(dictionary, SHOT_CHAINS.cover);
-  game.hintsLeft = 2;
-  game.fuse.left = 41;
-  return { game, typing: COVER_TYPING, panel: null, celebrate: null, fuseLeft: 41 };
+  // The cover: a hint taken before the last word, 19 seconds spent thinking about the next one.
+  const chain = SHOT_CHAINS.cover;
+  const { game } = playChain(dictionary, chain.slice(0, -1));
+  takeHint(game);
+  submitWord(game, chain[chain.length - 1]);
+  tickGame(game, 19);
+  return { game, typing: COVER_TYPING, panel: null, celebrate: null };
 }

@@ -1,7 +1,6 @@
 /* KINDLING: soot, parchment and embers. Letterpress tiles on a hearth of charcoal. */
 :root {
   --soot: #120b08;
-  --soot-2: #1e140f;
   --panel: rgba(38, 24, 17, 0.86);
   --panel-edge: #5a3a27;
   --parchment: #f7e8c8;
@@ -12,7 +11,6 @@
   --flame: #ffb23d;
   --gold: #ffd98a;
   --ash: #8a776a;
-  --ash-dark: #4a3a31;
   --good: #a8e67f;
   --bad: #ff7a66;
   --hint: #8fd3ff;
@@ -195,9 +193,7 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .word-tiles .tile.pop { animation: tile-pop 0.18s ease-out; }
 @keyframes tile-pop { 0% { transform: translateY(-14px) scale(1.18); } 100% { transform: none; } }
 .caret { width: 4px; height: 46px; border-radius: 2px; background: var(--flame); animation: blink 1s steps(2) infinite; }
-.slot { width: 50px; height: 56px; border-radius: 9px; border: 2px dashed #6a4a35; }
 @keyframes blink { 50% { opacity: 0; } }
-.link-arrow { margin-left: 110px; font: 700 13px var(--ui); color: var(--flame); letter-spacing: 0.1em; }
 .preview {
   margin-top: 2px;
   padding: 9px 12px;
@@ -229,7 +225,6 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 #controls-bar { display: flex; gap: 6px; justify-content: center; align-items: center; }
 .controls-label { font: 700 14px/1.1 var(--display); letter-spacing: 0.1em; color: var(--flame); margin-right: 4px; }
 .controls-label small { display: block; font: 700 12px var(--ui); letter-spacing: 0.02em; color: var(--muted); }
-.btn.ghost { background: transparent; border-style: dashed; cursor: default; }
 .btn {
   font: 700 13.5px var(--ui);
   color: var(--text);
@@ -254,8 +249,6 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .twist-box h3 { color: #ffcf7a; font-size: 17px; }
 .twist-box p { margin: 0; font-size: 16.5px; line-height: 1.27; font-weight: 700; }
 .twist-box p strong { color: #ffcf7a; }
-.twist-example { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
-.twist-example .w { display: inline-flex; gap: 1px; }
 .mini { display: inline-grid; place-items: center; width: 19px; height: 22px; border-radius: 4px; background: var(--parchment); color: var(--ink); font: 700 14px var(--display); box-shadow: inset 0 -2px 0 var(--parchment-edge); }
 .mini.spark { background: linear-gradient(#ffd27a, #ff5a14); color: #3a0d00; }
 .mini.ash { background: #24140d; color: #7a5a48; }
@@ -269,10 +262,6 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .control-rows dt kbd { font: 800 11.5px var(--ui); background: #2a1810; border: 1px solid #6a4a35; border-radius: 5px; padding: 1px 6px; color: var(--gold); }
 .strategy { font: italic 600 14px var(--display); color: #ffcf7a; }
 .goal-box { margin-top: auto; padding: 7px 10px 8px; border-radius: 10px; background: rgba(0, 0, 0, 0.3); border: 1px solid #5a3a27; font-size: 14px; line-height: 1.32; font-weight: 600; }
-.twist-example .mini { width: 15px; height: 20px; font-size: 12.5px; }
-.twist-example { gap: 3px; white-space: nowrap; }
-.twist-example .w { gap: 0; }
-.score-note { margin-top: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .goal-box h3 { margin-bottom: 2px; }
 
 /* ---------- the chain ---------- */

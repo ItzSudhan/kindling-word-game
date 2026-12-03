@@ -1,7 +1,6 @@
 // One round of KINDLING, start to finish: the opening word, each word you play (checked, burnt,
 // scored), hints, the fuse, and the three ways a fire goes out. Pure state: no drawing here.
 import { burnLetters, createAlphabet, isBurnt, liveCount, VOWELS } from './burning-alphabet.js';
-import { letterMask } from './dictionary.js';
 import { burnFuse, createFuse, refillFuse } from './fuse-timer.js';
 import { countPossible, findHint, hintClue } from './hint-engine.js';
 import { pickFrom, seededRandom } from './seeded-random.js';
@@ -157,9 +156,4 @@ export function gameSummary(game) {
     reason: END_REASONS[game.endReason] ?? '',
     rating: fireRating(game.score),
   };
-}
-
-/** True when `word` would use only live letters (for the typing preview). */
-export function usesLiveLetters(game, word) {
-  return (letterMask(word) & game.alphabet.burntMask) === 0;
 }
