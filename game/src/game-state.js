@@ -95,7 +95,8 @@ export function submitWord(game, raw) {
 
   const burnt = [...verdict.sparks].join(', ');
   const kind = points.flare ? `Flare-up! ${burnt} burn, heat back to x1` : `Clean spark: ${burnt} burns, heat x${points.heat}`;
-  game.feedback = { kind: 'good', text: `${word} +${points.total}. ${kind}.`, word };
+  const lostVowel = events.includes('vowel') ? ` Vowel lost: ${[...VOWELS].filter((v) => !isBurnt(game.alphabet, v)).length} left.` : '';
+  game.feedback = { kind: 'good', text: `${word} +${points.total}. ${kind}.${lostVowel}`, word };
   if (game.possible === 0) endGame(game, 'stuck');
   return { ...verdict, points, events, number };
 }

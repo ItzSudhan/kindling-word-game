@@ -1,6 +1,6 @@
 // The middle of the hearth: the LAST WORD you must link to, YOUR WORD as you type it, a live
 // preview of what it would burn and score, and the feedback on the last thing you tried.
-import { isBurnt } from './burning-alphabet.js';
+import { isBurnt, liveVowels, VOWELS } from './burning-alphabet.js';
 import { MAX_WORD } from './dictionary.js';
 import { previousWord } from './game-state.js';
 import { formatCount, wordTile } from './letter-tiles.js';
@@ -17,6 +17,11 @@ function previewText(preview, game) {
   else {
     const kind = preview.points.clean ? `clean spark → heat ×${preview.points.heat}` : 'flare-up → heat resets to ×1';
     parts.push(`sparks on <span class="burns">${[...preview.sparks].join(', ')}</span> → ${preview.sparks.length === 1 ? 'it burns' : 'they burn'} · ${kind} · <span class="pts">+${preview.points.total}</span>`);
+    const vowels = [...preview.sparks].filter((ch) => VOWELS.includes(ch));
+    if (vowels.length > 0) {
+      const left = liveVowels(game.alphabet).length - vowels.length;
+      parts.push(`<span class="no">⚠ burns vowel ${vowels.join(', ')}: ${left} left</span>`);
+    }
   }
   if (preview.word.length >= 3) {
     if (preview.used) parts.push('<span class="no">already in the chain</span>');
