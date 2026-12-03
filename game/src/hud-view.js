@@ -3,7 +3,7 @@ import { liveCount } from './burning-alphabet.js';
 import { nextWordNumber } from './game-state.js';
 import { TAGLINE } from './rules-text.js';
 import { MAX_HEAT } from './scoring.js';
-import { flameIcon } from './tile-art.js';
+import { flameIcon } from './letter-tiles.js';
 
 export function renderHud(root, game, best) {
   const flames = Array.from({ length: MAX_HEAT }, (_, i) => flameIcon(i < game.heat)).join('');

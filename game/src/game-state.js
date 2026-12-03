@@ -4,7 +4,7 @@ import { burnLetters, createAlphabet, isBurnt, liveCount, VOWELS } from './burni
 import { letterMask } from './dictionary.js';
 import { burnFuse, createFuse, refillFuse } from './fuse-timer.js';
 import { countPossible, findHint, hintClue } from './hint-engine.js';
-import { pickFrom, seededRandom } from './random.js';
+import { pickFrom, seededRandom } from './seeded-random.js';
 import { fireRating, MAX_HEAT, scoreWord } from './scoring.js';
 import { checkWord } from './word-validator.js';
 

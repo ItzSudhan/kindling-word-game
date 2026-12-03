@@ -13,6 +13,7 @@ export function seededRandom(seed) {
   };
 }
 
+/** One item of `list`, chosen by `random`. */
 export function pickFrom(list, random) {
   return list[Math.floor(random() * list.length)];
 }

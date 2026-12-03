@@ -2,7 +2,7 @@
 // chain with its spark letters, and the order the alphabet burnt in. Enter plays again.
 import { ALPHABET } from './dictionary.js';
 import { gameSummary } from './game-state.js';
-import { miniTile, miniWord } from './tile-art.js';
+import { miniTile, miniWord } from './letter-tiles.js';
 
 export function renderEndScreen(root, game, best) {
   const s = gameSummary(game);

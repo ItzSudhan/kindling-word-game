@@ -1,7 +1,7 @@
 // WORDS STILL POSSIBLE: how many everyday words could still link to the last word, with the
 // line of how that number has fallen word by word, and which vowels are still alive.
 import { isBurnt, VOWELS } from './burning-alphabet.js';
-import { formatCount, miniTile } from './tile-art.js';
+import { formatCount, miniTile } from './letter-tiles.js';
 
 function sparkline(values) {
   const w = 280;

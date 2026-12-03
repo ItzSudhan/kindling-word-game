@@ -3,7 +3,7 @@
 import { isBurnt } from './burning-alphabet.js';
 import { MAX_WORD } from './dictionary.js';
 import { previousWord } from './game-state.js';
-import { formatCount, wordTile } from './tile-art.js';
+import { formatCount, wordTile } from './letter-tiles.js';
 
 const BADGES = { good: 'LIT', bad: 'NO', hint: 'HINT', info: 'FIRE' };
 

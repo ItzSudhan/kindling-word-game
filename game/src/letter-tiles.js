@@ -1,4 +1,5 @@
-// Small pieces of markup the views share: letter tiles of every size and the flame icon.
+// The markup every view shares: letter tiles in each size (with their fuel numbers), whole words
+// as small tiles with their spark letters lit, the flame icon of the heat meter, and counts.
 import { FUEL } from './scoring.js';
 
 /** A small letter tile; `kind` is '', 'spark' or 'ash'. */

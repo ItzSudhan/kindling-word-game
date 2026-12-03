@@ -1,6 +1,6 @@
 // The side panel always on screen while you play: THE TWIST, HOW TO PLAY, SCORING and CONTROLS.
 import { CONTROLS, SCORING, STEPS, STRATEGY, TWIST } from './rules-text.js';
-import { miniTile, miniWord } from './tile-art.js';
+import { miniTile, miniWord } from './letter-tiles.js';
 
 export function stepsList(steps = STEPS) {
   return `<ol class="steps">${steps.map(([t, d], i) => `<li><span class="n">${i + 1}</span><span><span class="t">${t}.</span> ${d}</span></li>`).join('')}</ol>`;

@@ -1,9 +1,17 @@
 // KINDLING boots here: load the word list, show HOW TO PLAY, then run rounds. Keys and clicks
 // become moves on the game state; after every change the views redraw from that state.
 // ?shot=cover|rules|blaze|end&seed=N stages a screenshot scene instead (see shots.js).
+// The rules first, then the screens, then the views and effects.
 import { loadDictionary, MAX_WORD } from './dictionary.js';
+import './word-validator.js';
 import { isBurnt } from './burning-alphabet.js';
+import './scoring.js';
+import './hint-engine.js';
 import { createGame, douseFire, PHASE, submitWord, takeHint, tickGame } from './game-state.js';
+import { renderHowToPlay } from './how-to-play.js';
+import { renderEndScreen } from './end-screen.js';
+import { sound } from './sound.js';
+import { celebrationFor, showCelebration } from './celebration.js';
 import { previewMove } from './move-preview.js';
 import { renderHud } from './hud-view.js';
 import { renderAlphabet, renderLegend } from './alphabet-view.js';
@@ -12,13 +20,9 @@ import { renderChain } from './chain-view.js';
 import { renderMeter } from './meter-view.js';
 import { renderFuse } from './fuse-view.js';
 import { renderRulesPanel } from './rules-panel.js';
-import { renderHowToPlay } from './how-to-play.js';
-import { renderEndScreen } from './end-screen.js';
-import { celebrationFor, showCelebration } from './celebration.js';
 import { createEmbers } from './ember-effects.js';
-import { sound } from './sound.js';
 import { bindClicks, bindKeyboard, renderControlsBar } from './keyboard-input.js';
-import { seededRandom } from './random.js';
+import { seededRandom } from './seeded-random.js';
 import { stageShot } from './shots.js';
 
 const $ = (id) => document.getElementById(id);

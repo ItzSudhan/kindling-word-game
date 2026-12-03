@@ -1,6 +1,6 @@
 // THE CHAIN: every word played so far, newest at the bottom, its burnt spark letters lit, with
 // the points it scored and whether it was a clean spark or a flare-up.
-import { miniWord } from './tile-art.js';
+import { miniWord } from './letter-tiles.js';
 
 const MAX_ROWS = 9;
 

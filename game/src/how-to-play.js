@@ -2,7 +2,7 @@
 // the twist with a worked example, the steps, the scoring and the controls.
 import { STRATEGY, TAGLINE, TWIST } from './rules-text.js';
 import { controlsList, scoringList, stepsList } from './rules-panel.js';
-import { miniTile, miniWord } from './tile-art.js';
+import { miniTile, miniWord } from './letter-tiles.js';
 
 export function renderHowToPlay(root, { midGame = false, best = 0 } = {}) {
   root.innerHTML = `
