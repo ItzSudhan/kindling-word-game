@@ -8,6 +8,10 @@
 // The rules in one line: every word must share a letter with the word before it, and every
 // shared letter burns out of the alphabet for the rest of the game.
 //
+// screenshots/ holds four real renders of game/ (tools/take-screenshots.mjs opens each ?shot=
+// scene in shots.json in headless Chrome at 1280x800): the cover mid-round, HOW TO PLAY, a BLAZE
+// at max heat, and the results when the fire is out. The output is the same bytes on every run.
+//
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
