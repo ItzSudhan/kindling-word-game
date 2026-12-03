@@ -66,12 +66,12 @@ function saveBest(score) {
   }
 }
 
-function render({ justBurnt = '' } = {}) {
+function render({ justBurnt = '', popLast = false } = {}) {
   const preview = game.phase === PHASE.PLAY ? previewMove(game, ui.typing) : null;
   const willBurn = preview && preview.ash.length === 0 ? preview.sparks : '';
   renderHud(els.hud, game, ui.best);
   renderAlphabet(els.alphabet, els.liveCount, game, { typing: ui.typing, willBurn, justBurnt });
-  renderEntry(els.entry, game, ui.typing, preview);
+  renderEntry(els.entry, game, ui.typing, preview, { popLast });
   renderChain(els.chain, els.chainNote, game);
   renderMeter(els.meter, game);
   renderFuse(els.fuse, game.fuse);
@@ -122,7 +122,7 @@ const actions = {
     }
     ui.typing += ch;
     sound.tap();
-    render();
+    render({ popLast: true });
   },
   erase() {
     if (ui.panel !== null) return;
@@ -130,9 +130,8 @@ const actions = {
     render();
   },
   clear() {
-    if (ui.panel === 'rules' && game.phase === PHASE.PLAY && game.chain.length > 1) {
-      ui.panel = null;
-    } else if (ui.panel === null) ui.typing = '';
+    if (ui.panel === 'rules' && game.phase === PHASE.PLAY) ui.panel = null;
+    else if (ui.panel === null) ui.typing = '';
     render();
   },
   submit() {
@@ -240,7 +239,15 @@ function stage(name) {
   document.body.dataset.ready = 'shot';
 }
 
+/** Scale the 1280x800 stage to fit the window, so the layout is the same on every screen. */
+function fitStage() {
+  const fit = Math.min(window.innerWidth / 1280, window.innerHeight / 800);
+  document.documentElement.style.setProperty('--fit', String(fit));
+}
+
 async function boot() {
+  fitStage();
+  window.addEventListener('resize', fitStage);
   embers = createEmbers($('embers'), seededRandom(firstSeed ^ 0x5eed));
   renderRulesPanel(els.rules);
   renderLegend(els.legend);

@@ -10,13 +10,14 @@ export function renderChain(root, noteEl, game) {
   const hidden = links.length - shown.length;
   const rows = shown.map((link, i) => {
     const latest = i === shown.length - 1 ? ' latest' : '';
+    const long = link.word.length >= 8 ? ' long' : '';
     let info;
     if (link.opening) info = '<span class="pts">start</span>opening word';
     else {
       const kind = link.points.clean ? `<span class="clean">clean</span>` : `<span class="flare">flare</span>`;
-      info = `<span class="pts">+${link.points.total}</span>${kind} · burnt ${[...link.sparks].join('')}`;
+      const burnt = long ? '' : ` · burnt ${[...link.sparks].join('')}`;
+      info = `<span class="pts">+${link.points.total}</span>${kind}${burnt}`;
     }
-    const long = link.word.length >= 8 ? ' long' : '';
     return `<li class="chain-row${latest}${long}"><span class="num">${link.number}</span><span class="letters">${miniWord(link.word, link.sparks)}</span><span class="info">${info}</span></li>`;
   });
   if (hidden > 0) rows.unshift(`<li class="chain-more">… ${hidden} earlier word${hidden === 1 ? '' : 's'}</li>`);

@@ -7,7 +7,7 @@ import { findHint } from './hint-engine.js';
 /** The scripted chains; tests/logic.test.mjs checks each one is legal. */
 export const SHOT_CHAINS = {
   cover: ['FLAME', 'MOIST', 'TRUNK', 'BAKED', 'BLUFF', 'LUNCH', 'NERVY', 'VAPID'],
-  blaze: ['FLAME', 'MOIST', 'TRUNK', 'BAKED', 'BLUFF', 'FRAGRANCE'],
+  blaze: ['FLAME', 'MOIST', 'TRUNK', 'BAKED', 'BLUFF', 'FRESH', 'CHOP', 'PERSUADING'],
   end: ['TORCH', 'CLAMP', 'LIVES', 'VAPOR', 'PUNKS', 'KNIGHT', 'GOOFY', 'YEAST', 'SQUID', 'DWARF', 'WOMB'],
 };
 

@@ -37,10 +37,21 @@ b { color: var(--gold); font-weight: 700; }
 #loading { position: fixed; inset: 0; display: grid; place-items: center; font: 700 28px var(--display); color: var(--flame); z-index: 50; background: var(--soot); }
 #loading[hidden] { display: none; }
 
+/* The whole game is laid out on a 1280x800 stage, scaled to fit the window (main.js sets --fit). */
+#stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 800px;
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(var(--fit, 1));
+}
+
 #app {
   position: relative;
   z-index: 1;
-  height: 100vh;
+  height: 100%;
   display: grid;
   grid-template-columns: 272px 1fr 318px;
   grid-template-rows: 78px 1fr;
@@ -179,6 +190,10 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .word-tiles .tile.spark-on { background: linear-gradient(180deg, #ffe08a 0%, #ff8a2a 60%, #e5470e 100%); box-shadow: inset 0 -5px 0 #a8320a, 0 0 16px 3px rgba(255, 110, 20, 0.7); }
 .word-tiles .tile.dead { background: radial-gradient(#3a2016, #140a06); color: #7a5a48; }
 .word-tiles .tile.live-link { box-shadow: inset 0 -5px 0 var(--parchment-edge), 0 0 0 3px var(--flame); }
+.word-tiles.long { gap: 4px; }
+.word-tiles.long .tile { width: 46px; height: 54px; font-size: 28px; }
+.word-tiles .tile.pop { animation: tile-pop 0.18s ease-out; }
+@keyframes tile-pop { 0% { transform: translateY(-14px) scale(1.18); } 100% { transform: none; } }
 .caret { width: 4px; height: 46px; border-radius: 2px; background: var(--flame); animation: blink 1s steps(2) infinite; }
 .slot { width: 50px; height: 56px; border-radius: 9px; border: 2px dashed #6a4a35; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -267,7 +282,7 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .chain-row .num { font: 700 14px var(--ui); color: var(--muted); text-align: right; }
 .chain-row .letters { display: flex; gap: 2px; flex-wrap: nowrap; }
 .chain-row .letters .mini { width: 26px; height: 32px; font-size: 19px; border-radius: 5px; }
-.chain-row.long .letters .mini { width: 17px; height: 26px; font-size: 14px; border-radius: 4px; }
+.chain-row.long .letters .mini { width: 16px; height: 26px; font-size: 14px; border-radius: 3px; }
 .chain-row.long .letters { gap: 1px; }
 .chain-row .info { text-align: right; font-size: 12px; line-height: 1.15; color: var(--muted); white-space: nowrap; }
 .chain-row .info .pts { display: block; font: 700 18px var(--display); color: var(--gold); }
@@ -284,9 +299,19 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 #meter .vowels { display: flex; gap: 3px; align-items: center; }
 
 /* ---------- celebration ---------- */
-#celebration { position: fixed; left: 286px; right: 332px; top: 250px; z-index: 20; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#celebration { position: fixed; left: 286px; right: 332px; top: 218px; z-index: 20; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#celebration:not(:empty)::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  top: -40px;
+  bottom: -30px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, rgba(20, 6, 0, 0.82) 0%, rgba(20, 6, 0, 0.6) 45%, rgba(20, 6, 0, 0) 72%);
+}
 .cele-title {
-  font: 900 76px/1 var(--display);
+  font: 900 96px/1 var(--display);
   letter-spacing: 0.08em;
   background: linear-gradient(180deg, #fff6c8 0%, #ffc23d 40%, #ff4d0a 100%);
   -webkit-background-clip: text;

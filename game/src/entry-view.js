@@ -26,7 +26,7 @@ function previewText(preview, game) {
   return parts.join(' · ');
 }
 
-export function renderEntry(root, game, typing, preview) {
+export function renderEntry(root, game, typing, preview, { popLast = false } = {}) {
   const prev = previousWord(game);
   const lastTiles = [...prev]
     .map((ch) => {
@@ -35,16 +35,18 @@ export function renderEntry(root, game, typing, preview) {
     })
     .join('');
   const typed = [...typing]
-    .map((ch) => {
-      if (isBurnt(game.alphabet, ch)) return wordTile(ch, 'dead');
-      return wordTile(ch, prev.includes(ch) ? 'spark-on' : '');
+    .map((ch, i) => {
+      const pop = popLast && i === typing.length - 1 ? ' pop' : '';
+      if (isBurnt(game.alphabet, ch)) return wordTile(ch, `dead${pop}`);
+      return wordTile(ch, (prev.includes(ch) ? 'spark-on' : '') + pop);
     })
     .join('');
   const slots = typing.length < MAX_WORD ? '<span class="caret"></span>' : '';
   const fb = game.feedback;
+  const fit = (n) => (n >= 9 ? ' long' : '');
   root.innerHTML = `
-    <div class="row"><div class="row-label"><strong>LAST WORD</strong>link to it</div><div class="word-tiles">${lastTiles}</div></div>
-    <div class="row"><div class="row-label"><strong>YOUR WORD</strong>type it</div><div class="word-tiles" id="typed">${typed}${slots}</div></div>
+    <div class="row"><div class="row-label"><strong>LAST WORD</strong>link to it</div><div class="word-tiles${fit(prev.length)}">${lastTiles}</div></div>
+    <div class="row"><div class="row-label"><strong>YOUR WORD</strong>type it</div><div class="word-tiles${fit(typing.length + 1)}" id="typed">${typed}${slots}</div></div>
     <div class="preview">${previewText(preview, game)}</div>
     <div class="feedback ${fb.kind}" id="feedback"><span class="badge">${BADGES[fb.kind] ?? 'FIRE'}</span><span>${fb.text}</span></div>`;
 }
