@@ -15,7 +15,7 @@ export const STEPS = [
 
 export const SCORING = [
   ['Length', '3→3 · 5→6 · 7→13 · 10→30'],
-  ['Fuel', '+ tile number of burnt letters'],
+  ['Fuel', '+ flame number of burnt letters'],
   ['Heat ×1–5', '<b>clean spark</b> +1 · <b>flare-up</b> → ×1'],
   ['Blaze', '7+ letters: +10'],
 ];

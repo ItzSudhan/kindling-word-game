@@ -116,7 +116,14 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
   transition: transform 0.12s;
 }
 .tile:hover { transform: translateY(-2px); }
-.tile .fuel { position: absolute; right: 6px; bottom: 7px; font: 700 12px var(--ui); color: #8a6337; }
+/* Fuel: a small flame and the points the letter pays when it burns. */
+.tile .fuel { position: absolute; right: 5px; bottom: 7px; display: flex; align-items: center; gap: 1px; font: 800 12px/1 var(--ui); color: #9a4a12; }
+.tile .fuel::before {
+  content: '';
+  width: 8px;
+  height: 11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 40'%3E%3Cpath d='M13 1c2 8 12 13 12 25a12 12 0 0 1-24 0C1 18 7 15 8 7c3 3 4 7 4 10 3-4 3-10 1-16z' fill='%23e8641c'/%3E%3C/svg%3E") no-repeat center / contain;
+}
 .tile .tag { position: absolute; left: 0; right: 0; top: 3px; font: 800 9px var(--ui); letter-spacing: 0.08em; text-align: center; }
 .tile.vowel { background: linear-gradient(180deg, #fff4d8 0%, #f0d9a2 100%); }
 .tile.vowel::before { content: ''; position: absolute; left: 7px; bottom: 9px; width: 7px; height: 7px; border-radius: 50%; background: #3c8fa6; }
@@ -166,6 +173,8 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .swatch.can-spark { background: var(--parchment); box-shadow: 0 0 0 2px var(--flame); }
 .swatch.burn { background: linear-gradient(#ffd27a, #ff5a14); }
 .swatch.ash { background: #24140d; box-shadow: inset 0 0 0 1px #6a3a22; }
+.fuel-key { display: inline-flex; align-items: center; gap: 1px; font: 800 13px/1 var(--ui); color: #ff9a4a; }
+.fuel-key::before { content: ''; width: 9px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 40'%3E%3Cpath d='M13 1c2 8 12 13 12 25a12 12 0 0 1-24 0C1 18 7 15 8 7c3 3 4 7 4 10 3-4 3-10 1-16z' fill='%23ff7a1f'/%3E%3C/svg%3E") no-repeat center / contain; }
 .swatch.vowel { background: #3c8fa6; border-radius: 50%; width: 10px; height: 10px; }
 
 /* ---------- fuse ---------- */

@@ -36,5 +36,5 @@ export function renderLegend(root) {
     <span class="key"><span class="swatch burn"></span>will burn</span>
     <span class="key"><span class="swatch ash"></span>ash</span>
     <span class="key"><span class="swatch vowel"></span>vowel</span>
-    <span class="key">corner = fuel</span>`;
+    <span class="key"><span class="fuel-key">4</span>fuel</span>`;
 }
