@@ -1,6 +1,7 @@
 // The word list: game/assets/words.txt, a few long lines of words by tier and length, built by
-// tools/build-dictionary.swift. "core" words are everyday English (used for hints and for the
-// "words still possible" count); "extra" words are older dictionary words, accepted when typed.
+// tools/build-dictionary.swift. "everyday" words are the most frequent (hints suggest them
+// first), "common" ones the rest of the spell checker's lexicon; with "core" they are the words
+// counted as still possible. "extra" words are older dictionary words, accepted when typed.
 // Words are kept in upper case, each with a 26-bit mask of the letters it uses, so the rules can
 // ask "does this word touch a burnt letter?" with one AND.
 
@@ -30,6 +31,7 @@ export function parseWordList(text) {
   const core = [];
   const all = new Set();
   const common = new Set();
+  const everyday = new Set();
   for (const line of text.toUpperCase().split('\n')) {
     if (line === '' || line.startsWith('#')) continue;
     const parts = line.split(' ');
@@ -38,8 +40,11 @@ export function parseWordList(text) {
       const word = parts[i];
       if (word === '') continue;
       all.add(word);
-      if (tier === 'CORE' || tier === 'COMMON') core.push(word);
-      if (tier === 'COMMON') common.add(word);
+      if (tier === 'EXTRA') continue;
+      core.push(word);
+      if (tier === 'CORE') continue;
+      common.add(word);
+      if (tier === 'EVERYDAY') everyday.add(word);
     }
   }
   const coreMasks = new Uint32Array(core.length);
@@ -50,7 +55,12 @@ export function parseWordList(text) {
     coreMasks,
     size: all.size,
     commonSize: common.size,
-    /** Is `word` an everyday word a hint may suggest? */
+    everydaySize: everyday.size,
+    /** Is `word` one of the most frequent words, the ones hints suggest first? */
+    isEveryday(word) {
+      return everyday.has(word.toUpperCase());
+    },
+    /** Is `word` in the spell checker's completion lexicon (everyday included)? */
     isCommon(word) {
       return common.has(word.toUpperCase());
     },

@@ -74,7 +74,9 @@ export function findHint(dictionary, alphabet, previousWord, usedWords, pick = 0
     const sparks = sparkLetters(previousWord, word);
     const lengthFit = word.length >= 4 && word.length <= 7 ? 12 : 0;
     const vowelCost = /[AEIOU]/.test(sparks) ? 8 : 0;
-    const everyday = dictionary.isCommon(word) ? 40 : 0;
+    // A word the player knows beats a clever one: the most frequent words first, then the rest of
+    // the spell checker's lexicon, then anything else that links.
+    const everyday = dictionary.isEveryday(word) ? 100 : dictionary.isCommon(word) ? 40 : 0;
     const value = everyday + (shared === 1 ? 20 : 0) + lengthFit + Math.min(lengthPoints(word), 9) + (FUEL[sparks[0]] ?? 0) - vowelCost - shared * 3;
     ranked.push({ word, sparks, value, order: wordHash(word) });
   }

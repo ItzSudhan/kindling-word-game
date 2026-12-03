@@ -18,6 +18,10 @@ test('dictionary holds everyday words and their inflections', () => {
   for (const w of ['CATS', 'BOXES', 'JUMPED', 'FLAME', 'kindling', 'Ember', 'PIZZA']) assert.ok(dictionary.has(w), w);
   for (const w of ['XQZT', 'BLORPH', 'ASDF']) assert.ok(!dictionary.has(w), w);
   assert.ok(dictionary.isCore('FLAME'));
+  // Hints come from the everyday tier: frequent words, not rare ones the lexicon also knows.
+  for (const w of ['FLAME', 'HOUSE', 'WATER', 'GLANCE']) assert.ok(dictionary.isEveryday(w), w);
+  for (const w of ['ZOSTER', 'HIMAWAN', 'GAUZED', 'MUUMUUS']) assert.ok(!dictionary.isEveryday(w), w);
+  assert.ok(dictionary.everydaySize > 10000, `everyday ${dictionary.everydaySize}`);
   assert.equal(maskLetters(letterMask('FLAME')), 'AEFLM');
 });
 

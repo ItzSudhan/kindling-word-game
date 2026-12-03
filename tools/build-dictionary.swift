@@ -5,7 +5,9 @@
 //   swift tools/build-dictionary.swift
 //
 // The output is a handful of long lines, one per tier and word length:
-//   core <len> word word word ...   words the spell checker knows: used for hints and counts
+//   everyday <len> word word ...    frequent words (top of the spell checker's completions): hints
+//   common <len> word word ...      the rest of its completion lexicon and their regular forms
+//   core <len> word word word ...   other words the spell checker knows: counted as possible
 //   extra <len> word word ...       older dictionary words it does not know: still accepted
 // so the file stays small in lines and needs no parsing beyond split(" ").
 import AppKit
@@ -69,24 +71,36 @@ func isPlainWord(_ w: String) -> Bool {
   w.count >= 2 && w.count <= maxLength && w.allSatisfy { $0 >= "a" && $0 <= "z" }
 }
 
+/// The completion lexicon answers a prefix with at most this many words, most frequent first.
+let fullList = 20
+/// From a full list, the words ranked this high count as everyday: what a hint may suggest.
+let everydayRank = 12
+
 /// Webster's Second misses some everyday words (box, for one): ask the spell checker's own
 /// completion lexicon for the words behind every two- and three-letter prefix to fill the gaps.
-func completedWords() -> Set<String> {
+/// Its answers come most frequent first, so the top of a full answer is the everyday words; a
+/// short answer is every word with that prefix (zos: zoster, zosters) and says nothing of how
+/// common they are. The four-letter prefixes of the words found go one level deeper.
+func completedWords() -> (all: Set<String>, everyday: Set<String>) {
   let letters = Array("abcdefghijklmnopqrstuvwxyz")
   var found = Set<String>()
-  var prefixes: [String] = []
-  for a in letters { for b in letters { prefixes.append(String([a, b])); for c in letters { prefixes.append(String([a, b, c])) } } }
-  for p in prefixes {
+  var everyday = Set<String>()
+  func ask(_ p: String) {
     let got = checker.completions(forPartialWordRange: NSRange(location: 0, length: p.count), in: p,
                                   language: "en_US", inSpellDocumentWithTag: 0) ?? []
     for w in got where isPlainWord(w) { found.insert(w) }
+    if got.count >= fullList {
+      for w in got.prefix(everydayRank) where isPlainWord(w) { everyday.insert(w) }
+    }
   }
-  return found
+  for a in letters { for b in letters { ask(String([a, b])); for c in letters { ask(String([a, b, c])) } } }
+  for p in Set(found.filter { $0.count > 4 }.map { String($0.prefix(4)) }).sorted() { ask(p) }
+  return (found, everyday)
 }
 
 let text = try String(contentsOfFile: source, encoding: .utf8)
 var baseWords = Set(text.split(separator: "\n").map(String.init).filter(isPlainWord))
-let completed = completedWords()
+let (completed, everydayFound) = completedWords()
 print("completion lexicon added \(completed.subtracting(baseWords).count) words")
 baseWords.formUnion(completed)
 let base = baseWords.sorted()
@@ -109,13 +123,15 @@ for w in base where w.count <= maxLength - 1 {
 // Everyday words: what the completion lexicon offers, the forms of those words, and nothing else.
 for w in completed where core.contains(w) { common.insert(w) }
 core.subtract(common)
+let everyday = everydayFound.filter { common.contains($0) }
+common.subtract(everyday)
 
-var lines = ["# KINDLING word list: built by tools/build-dictionary.swift from /usr/share/dict/words and macOS's English spell checker. common: everyday words for hints; core: counted; extra: accepted too."]
-for tier in [("common", common), ("core", core), ("extra", extra)] {
+var lines = ["# KINDLING word list: built by tools/build-dictionary.swift from /usr/share/dict/words and macOS's English spell checker. everyday: the words hints suggest first; common: hints next; core: counted; extra: accepted too."]
+for tier in [("everyday", everyday), ("common", common), ("core", core), ("extra", extra)] {
   for n in minLength...maxLength {
     let words = tier.1.filter { $0.count == n }.sorted()
     if !words.isEmpty { lines.append("\(tier.0) \(n) " + words.joined(separator: " ")) }
   }
 }
 try (lines.joined(separator: "\n") + "\n").write(toFile: outPath, atomically: true, encoding: .utf8)
-print("core \(core.count) words, extra \(extra.count) words -> \(outPath)")
+print("everyday \(everyday.count), common \(common.count), core \(core.count), extra \(extra.count) words -> \(outPath)")

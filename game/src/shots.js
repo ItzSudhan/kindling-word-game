@@ -46,7 +46,7 @@ export function stageShot(name, dictionary) {
     // The scripted chain, then everyday words a player would find, until only odd ones are
     // left; then the player hesitates and the fuse burns out.
     const { game } = playChain(dictionary, SHOT_CHAINS.end);
-    let pick = 0.15;
+    let pick = 0.7;
     for (let i = 0; i < 30 && game.phase === PHASE.PLAY; i += 1) {
       const hint = findHint(dictionary, game.alphabet, previousWord(game), game.used, pick);
       if (hint === null || hint.word.length < 4 || new Set(hint.word).size < 3) break;
