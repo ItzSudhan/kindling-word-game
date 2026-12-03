@@ -42,6 +42,7 @@ export function renderHowToPlay(root, { midGame = false, best = 0, words = 0 } =
       </div>
       <div class="card-foot">
         <span class="note">${words.toLocaleString('en-US')} English words are in the list. Every guess says why it lit or failed.</span>
+        <span class="note">or just start typing</span>
         <button class="btn primary" data-action="start"><kbd>Enter</kbd>${midGame ? 'Back to the fire' : 'Light the fire'}</button>
       </div>
     </div>`;

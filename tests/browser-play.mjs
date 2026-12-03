@@ -27,6 +27,13 @@ try {
   assert.match(await text('#overlay'), /HOW TO PLAY/);
   step('opens on HOW TO PLAY');
 
+  await page.key('?');
+  await sleep(50);
+  assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);
+  await page.key('?');
+  await sleep(50);
+  assert.equal(await page.eval('document.getElementById("overlay").hidden'), false);
+  step('? toggles HOW TO PLAY');
   await page.key('Enter');
   await sleep(100);
   assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);

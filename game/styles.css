@@ -361,7 +361,8 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .tile-key { display: flex; gap: 12px; }
 .tile-key > span { display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 13px var(--ui); color: var(--muted); }
 .tile-key .tile { width: 54px; height: 58px; font-size: 30px; cursor: default; animation: none; }
-.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 16px; }
+.card-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: 16px; gap: 16px; }
+.card-foot .note:first-child { margin-right: auto; }
 .card-foot .btn { font-size: 19px; padding: 12px 22px; }
 .card-foot .note { font-size: 15px; color: var(--muted); }
 

@@ -115,6 +115,8 @@ function finishRound() {
 
 const actions = {
   letter(ch) {
+    // Typing on the HOW TO PLAY card closes it and starts the word.
+    if (ui.panel === 'rules' && game.phase === PHASE.PLAY) ui.panel = null;
     if (ui.panel !== null || game.phase !== PHASE.PLAY) return;
     if (ui.typing.length >= MAX_WORD) return;
     if (isBurnt(game.alphabet, ch)) {
