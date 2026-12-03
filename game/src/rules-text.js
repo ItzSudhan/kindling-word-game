@@ -4,7 +4,7 @@
 export const TAGLINE = 'the word game where the alphabet burns';
 
 export const TWIST =
-  'Every word must share a letter with the word before it, and every shared letter BURNS out of the alphabet for good.';
+  'Every word must share a letter with the word before it, and every shared letter <strong>BURNS</strong> out of the alphabet for good.';
 
 export const STEPS = [
   ['Type a word', '3 to 10 <b>live</b> letters.'],

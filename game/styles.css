@@ -252,7 +252,8 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 #rules-panel { padding: 10px 13px 11px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
 .twist-box { border: 2px solid var(--ember); border-radius: 10px; padding: 9px 11px; background: linear-gradient(180deg, rgba(255, 106, 31, 0.2), rgba(255, 106, 31, 0.05)); }
 .twist-box h3 { color: #ffcf7a; font-size: 17px; }
-.twist-box p { margin: 0; font-size: 14.5px; line-height: 1.27; font-weight: 600; }
+.twist-box p { margin: 0; font-size: 16.5px; line-height: 1.27; font-weight: 700; }
+.twist-box p strong { color: #ffcf7a; }
 .twist-example { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .twist-example .w { display: inline-flex; gap: 1px; }
 .mini { display: inline-grid; place-items: center; width: 19px; height: 22px; border-radius: 4px; background: var(--parchment); color: var(--ink); font: 700 14px var(--display); box-shadow: inset 0 -2px 0 var(--parchment-edge); }
