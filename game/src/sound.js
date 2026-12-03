@@ -96,4 +96,10 @@ export const sound = {
     muted = !muted;
     return muted;
   },
+  setMuted(value) {
+    muted = Boolean(value);
+  },
+  get muted() {
+    return muted;
+  },
 };

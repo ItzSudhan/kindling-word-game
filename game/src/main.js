@@ -67,6 +67,22 @@ function loadBest() {
   }
 }
 
+function loadMuted() {
+  try {
+    return localStorage.getItem('kindling.muted') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function saveMuted(muted) {
+  try {
+    localStorage.setItem('kindling.muted', muted ? '1' : '0');
+  } catch {
+    // Storage blocked: the sound setting lasts for this visit only.
+  }
+}
+
 function saveBest(score) {
   ui.best = Math.max(ui.best, score);
   try {
@@ -79,7 +95,7 @@ function saveBest(score) {
 function render({ justBurnt = '', popLast = false } = {}) {
   const preview = game.phase === PHASE.PLAY ? previewMove(game, ui.typing) : null;
   const willBurn = preview && preview.ash.length === 0 ? preview.sparks : '';
-  renderHud(els.hud, game, ui.best);
+  renderHud(els.hud, game, ui.best, sound.muted);
   renderAlphabet(els.alphabet, els.liveCount, game, { typing: ui.typing, willBurn, justBurnt });
   renderEntry(els.entry, game, ui.typing, preview, { popLast });
   renderChain(els.chain, els.chainNote, game, ui.daily);
@@ -220,6 +236,11 @@ const actions = {
   replay() {
     if (ui.panel === 'end') newRound(game.seed);
   },
+  sound() {
+    saveMuted(sound.toggleMute());
+    if (!sound.muted) sound.hint();
+    render();
+  },
   async share() {
     if (ui.panel !== 'end') return;
     const copied = await copyText(shareText(game, location.href, ui.daily));
@@ -287,6 +308,7 @@ async function boot() {
   fitStage();
   window.addEventListener('resize', fitStage);
   embers = createEmbers($('embers'), seededRandom(firstSeed ^ 0x5eed));
+  sound.setMuted(loadMuted());
   renderRulesPanel(els.rules);
   renderLegend(els.legend);
   dictionary = await loadDictionary();

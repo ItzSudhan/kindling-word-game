@@ -127,6 +127,16 @@ try {
   assert.match(await text('#overlay .end-score .big'), new RegExp(`^${twin.score}$`));
   step(`played a full round of ${words} words to a dead fire, score ${twin.score}`);
 
+  // The sound switch in the top bar: off, kept across a reload, then on again.
+  const soundLabel = () => page.eval(`document.querySelector('#hud .sound-btn').getAttribute('aria-label')`);
+  await page.eval(`document.querySelector('#hud [data-action="sound"]').click()`);
+  assert.match(await soundLabel(), /^Sound off/);
+  assert.equal(await page.open(`http://localhost:${PORT}/index.html?seed=5`), 'play');
+  assert.match(await soundLabel(), /^Sound off/);
+  await page.eval(`document.querySelector('#hud [data-action="sound"]').click()`);
+  assert.match(await soundLabel(), /^Sound on/);
+  step('the sound switch turns sound off, remembers it, and back on');
+
   // With no ?seed= the first round is today's fire, the same opening word for everyone.
   assert.equal(await page.open(`http://localhost:${PORT}/index.html`), 'play');
   const today = todaysFire();
