@@ -80,7 +80,7 @@ function render({ justBurnt = '', popLast = false } = {}) {
   renderMeter(els.meter, game);
   renderFuse(els.fuse, game.fuse);
   renderControlsBar(els.controls, game);
-  if (ui.panel === 'rules') renderHowToPlay(els.overlay, { midGame: game.chain.length > 1 && game.phase === PHASE.PLAY, best: ui.best });
+  if (ui.panel === 'rules') renderHowToPlay(els.overlay, { midGame: game.chain.length > 1 && game.phase === PHASE.PLAY, best: ui.best, words: dictionary.size });
   else if (ui.panel === 'end') renderEndScreen(els.overlay, game, ui.best);
   els.overlay.hidden = ui.panel === null;
   els.status.textContent = game.feedback.text;
