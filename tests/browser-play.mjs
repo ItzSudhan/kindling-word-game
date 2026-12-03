@@ -102,8 +102,21 @@ try {
     const h = findHint(dictionary, twin.alphabet, twin.chain[twin.chain.length - 1].word, twin.used, (i * 0.37) % 1);
     if (h === null) break;
     submitWord(twin, h.word);
-    await page.type(h.word);
-    await page.key('Enter');
+    if (i === 0) {
+      // The mouse alone: click the tiles, a stray live letter, ⌫ erase, then the light-it button.
+      const click = (sel) => page.eval(`document.querySelector(${JSON.stringify(sel)}).click()`);
+      for (const ch of h.word) await click(`#alphabet [data-letter="${ch}"]`);
+      await click('#alphabet .tile:not(.burnt)');
+      await click('#controls-bar [data-action="erase"]');
+      assert.equal(await page.eval(`[...document.querySelectorAll('#entry .row:nth-child(2) .tile')].map((t) => t.firstChild.textContent).join('')`), h.word);
+      await click('#controls-bar [data-action="submit"]');
+      await sleep(100);
+      assert.equal(await lastWord(), h.word);
+      step(`lit ${h.word} with the mouse alone (tiles, ⌫ erase, light it)`);
+    } else {
+      await page.type(h.word);
+      await page.key('Enter');
+    }
     words += 1;
   }
   await sleep(1800);

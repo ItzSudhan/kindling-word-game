@@ -33,12 +33,15 @@ export function bindClicks(root, actions) {
   });
 }
 
-/** The CONTROLS bar under the hearth: every key, labelled, and each one a button too. */
+/**
+ * The CONTROLS bar under the hearth: the keys of a turn, labelled, each one a button too, so a
+ * round can be played with the mouse alone (click tiles to type, ⌫ to erase a letter).
+ */
 export function renderControlsBar(root, game) {
   root.innerHTML = `
     <span class="controls-label">CONTROLS<small>type A–Z</small></span>
     <button class="btn primary" data-action="submit"><kbd>Enter</kbd>light it</button>
-    <button class="btn" data-action="clear"><kbd>Esc</kbd>clear</button>
+    <button class="btn" data-action="erase" aria-label="Backspace: erase a letter"><kbd>⌫</kbd>erase</button>
     <button class="btn" data-action="hint"><kbd>Tab</kbd>hint · ${game.hintsLeft}</button>
     <button class="btn" data-action="rules"><kbd>?</kbd>rules</button>
     <button class="btn" data-action="douse"><kbd>⇧ Enter</kbd>douse</button>`;
