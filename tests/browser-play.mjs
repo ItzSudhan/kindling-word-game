@@ -44,7 +44,7 @@ try {
   assert.match(await text('#feedback'), new RegExp(`${hint.word} \\+\\d+`));
   assert.equal(await lastWord(), hint.word);
   assert.ok(Number(await text('#hud .score .value')) > 0);
-  assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row").length'), 2);
+  assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row:not(.next)").length'), 2);
   assert.ok(await page.eval(`document.querySelector('[data-letter="${hint.sparks[0]}"]').classList.contains('burnt')`));
   step(`lit ${hint.word}, burnt ${hint.sparks}`);
 
@@ -68,7 +68,7 @@ try {
   await page.key('Enter');
   await sleep(150);
   assert.equal(await page.eval('document.getElementById("overlay").hidden'), true);
-  assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row").length'), 1);
+  assert.equal(await page.eval('document.querySelectorAll("#chain .chain-row:not(.next)").length'), 1);
   step('Enter starts a new round');
 
   assert.deepEqual(page.errors, [], `console errors:\n${page.errors.join('\n')}`);

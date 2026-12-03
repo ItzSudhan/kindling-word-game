@@ -3,9 +3,11 @@
 import { isBurnt, VOWELS } from './burning-alphabet.js';
 import { formatCount, miniTile } from './tile-art.js';
 
-function sparkline(history) {
+function sparkline(values) {
   const w = 280;
   const h = 54;
+  // A single reading draws as a level line until the first letter burns.
+  const history = values.length > 1 ? values : [values[0], values[0]];
   const max = Math.max(...history, 1);
   const step = history.length > 1 ? w / (history.length - 1) : w;
   const pts = history.map((v, i) => `${(i * step).toFixed(1)},${(h - 4 - (v / max) * (h - 10)).toFixed(1)}`);

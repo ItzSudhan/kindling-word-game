@@ -87,6 +87,6 @@ export function findHint(dictionary, alphabet, previousWord, usedWords, pick = 0
 
 /** The clue a hint shows: never the whole word. */
 export function hintClue(hint) {
-  const shown = hint.word[0] + ' _'.repeat(hint.word.length - 1);
+  const shown = hint.word[0] + ' –'.repeat(hint.word.length - 1);
   return `${shown}  (${hint.word.length} letters, sparks on ${[...hint.sparks].join(', ')})`;
 }

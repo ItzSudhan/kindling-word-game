@@ -277,7 +277,7 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 /* ---------- the chain ---------- */
 #chain-panel { padding: 12px 12px; display: flex; flex-direction: column; min-height: 0; }
 #chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow: hidden; justify-content: flex-end; }
-.chain-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 7px; padding: 8px 7px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); }
+.chain-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); }
 .chain-row.latest { background: rgba(255, 140, 40, 0.18); outline: 1px solid rgba(255, 160, 60, 0.65); }
 .chain-row .num { font: 700 14px var(--ui); color: var(--muted); text-align: right; }
 .chain-row .letters { display: flex; gap: 2px; flex-wrap: nowrap; }
@@ -289,6 +289,9 @@ h3 { margin: 0 0 4px; font: 700 15px var(--display); letter-spacing: 0.1em; colo
 .chain-row .info .flare { color: #ff8a5a; font-weight: 800; }
 .chain-row .info .clean { color: var(--good); font-weight: 800; }
 .chain-more { font-size: 12px; color: var(--muted); text-align: center; }
+.chain-tip { margin-bottom: auto; padding: 10px 12px; border-radius: 9px; border: 1px dashed #6a4a35; font-size: 14px; line-height: 1.35; color: var(--text); }
+.chain-row.next { background: transparent; border: 1px dashed #6a4a35; padding: 6px 7px; }
+.chain-row.next .next-text { font-size: 13px; color: var(--muted); font-weight: 600; }
 
 #meter { margin-top: 10px; padding: 10px 12px 8px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid #4a2f20; }
 #meter .m-label { font: 800 12px var(--ui); letter-spacing: 0.14em; color: var(--muted); }
